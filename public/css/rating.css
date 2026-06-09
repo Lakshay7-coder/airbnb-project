@@ -1,0 +1,78 @@
+/* ===== STAR RATING CONTAINER ===== */
+.rating {
+  display: inline-block;
+  position: relative;
+  font-size: 2rem;
+  direction: rtl; /* important for hover effect */
+}
+
+/* Hide radio buttons */
+.rating input {
+  display: none;
+}
+
+/* Stars */
+.rating label {
+  color: #ccc;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* Hover effect (slot machine feel) */
+.rating label:hover,
+.rating label:hover ~ label {
+  color: gold;
+  transform: scale(1.2) rotate(-5deg);
+}
+
+/* Selected stars */
+.rating input:checked ~ label {
+  color: gold;
+}
+
+/* Click animation */
+.rating label:active {
+  transform: scale(1.4) rotate(5deg);
+}
+
+/* Smooth glow effect */
+.rating input:checked ~ label {
+  text-shadow: 0 0 10px gold, 0 0 20px orange;
+}
+
+/* Optional: star shape */
+.rating label::before {
+  content: "★";
+}
+
+/* ===== REVIEW CARD STYLE ===== */
+.review-card {
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Username */
+.review-user {
+  font-weight: bold;
+  color: #333;
+}
+
+/* Comment */
+.review-text {
+  margin-top: 5px;
+  color: #555;
+}
+
+/* Static stars (for showing saved rating) */
+.stars {
+  color: gold;
+  font-size: 1.2rem;
+}
